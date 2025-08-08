@@ -1,0 +1,42 @@
+:root { --bg:#f7f7f7; --fg:#111; --muted:#6b7280; --card:#fff; --primary:#2563eb; }
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,Segoe UI,Tahoma}
+.toolbar{display:flex;gap:16px;justify-content:space-between;align-items:center;padding:12px 16px;background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:10}
+.toolbar h1{margin:0;font-size:18px} .toolbar small{display:block;color:var(--muted)}
+.toolbar .right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.toolbar #monthLabel{min-width:210px;text-align:center;font-weight:600}
+
+.container{display:grid;grid-template-columns:320px 1fr;gap:16px;padding:16px;max-width:1200px;margin:0 auto}
+.eventForm{background:var(--card);padding:12px;border:1px solid #eee;border-radius:8px}
+.eventForm h3{margin-top:0}
+.eventForm label{display:block;margin:8px 0}
+.eventForm input[type="text"], .eventForm input[type="number"], .eventForm textarea, .eventForm select{
+  width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;background:#fff
+}
+.formActions{display:flex;gap:8px;margin-top:8px}
+.hint{color:var(--muted);font-size:12px}
+
+.calendar{background:var(--card);padding:12px;border:1px solid #eee;border-radius:8px}
+.weekHeader{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px;font-weight:600;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{background:#fff;border:1px solid #eee;border-radius:6px;min-height:120px;padding:6px;display:flex;flex-direction:column}
+.day .num{font-weight:700;margin-bottom:6px}
+.day .gdate{color:var(--muted);font-size:12px;margin-bottom:4px}
+.event{font-size:12px;margin:2px 0;padding:4px 6px;border-radius:4px;background:#e5e7eb;word-wrap:break-word}
+.day.muted{opacity:.45}
+
+footer.footer{padding:16px;text-align:center;color:var(--muted)}
+
+.importLabel{display:inline-flex;align-items:center;gap:6px;border:1px solid #ddd;padding:4px 10px;border-radius:6px;cursor:pointer;background:#fff}
+
+@media (max-width: 900px){
+  .container{grid-template-columns:1fr}
+}
+
+/* الطباعة: A4 عمودي */
+@media print{
+  @page { size: A4; margin: 10mm; }
+  .toolbar, .eventForm, .footer { display:none !important; }
+  body{background:#fff}
+  .calendar{border:none}
+  .grid .day{min-height:100px}
+}
